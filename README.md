@@ -1,4 +1,4 @@
-# CSStudioView 1.6.7
+# CSStudioView 1.6.8
 
 CNS(Custom Nanosuit System)로 꾸민 이브의 모습을 게임 메뉴에서도 볼 수 있게 해 주는 모드입니다. 설치하면 별도 단축키 없이 자동으로 작동합니다.
 
@@ -6,7 +6,7 @@ CNS(Custom Nanosuit System)로 꾸민 이브의 모습을 게임 메뉴에서도
 
 - 장비창에서는 필드에 있는 이브의 의상, 얼굴과 눈, 앞머리와 포니테일, 안경과 귀걸이를 반영합니다. 다른 옷이나 액세서리를 고르는 동안에는 선택한 아이템을 미리 볼 수 있습니다.
 - 상점에서 의상·안경·귀걸이를 보거나 정비 콘솔에서 나노슈트·이브 강화·엑소스파인을 볼 때는 얼굴과 헤어를 반영합니다. 상품과 장비 미리보기는 그대로 사용할 수 있습니다.
-- 미용실에서는 얼굴과 눈만 반영하므로 헤어스타일과 염색을 미리 볼 수 있습니다.
+- 미용실에서는 얼굴과 눈, 의상, 안경과 귀걸이를 반영합니다. 헤어스타일과 염색은 그대로 미리 볼 수 있습니다.
 
 메뉴에 보이는 이브의 모습만 바뀝니다. 실제 장비를 바꾸거나 아이템을 구매하는 기능은 게임에서 평소처럼 사용하시면 됩니다.
 
@@ -32,20 +32,20 @@ CNS(Custom Nanosuit System)로 꾸민 이브의 모습을 게임 메뉴에서도
 ### 방법 1. Vortex로 설치
 
 1. Vortex에서 스텔라 블레이드를 관리할 게임으로 선택합니다. 처음 설정하시는 경우 [Stellar Blade Vortex Extension](https://www.nexusmods.com/site/mods/1324)을 설치해 주세요.
-2. 왼쪽 모드(Mods) 탭에서 파일로부터 설치(Install From File)를 누르고 `CSStudioView-1.6.7.zip`을 압축을 풀지 않은 상태로 선택합니다. 모드 탭 하단에 ZIP 파일을 끌어다 놓으셔도 됩니다.
+2. 왼쪽 모드(Mods) 탭에서 파일로부터 설치(Install From File)를 누르고 `CSStudioView-1.6.8.zip`을 압축을 풀지 않은 상태로 선택합니다. 모드 탭 하단에 ZIP 파일을 끌어다 놓으셔도 됩니다.
 3. CSStudioView를 활성화하고 모드 배치(Deploy Mods)를 누릅니다.
 4. UE4SS Load Order 메뉴를 사용 중이라면 CSStudioView에 체크가 되어 있는지 확인합니다. 여기서 활성화를 관리하는 경우 `enabled.txt`가 없어도 됩니다.
 
 ### 방법 2. 게임 폴더에 직접 설치
 
 1. Steam 라이브러리에서 스텔라 블레이드를 우클릭하고 관리 → 로컬 파일 탐색을 선택합니다. `SB.exe`와 SB 폴더가 보이는 곳이 게임 설치 폴더입니다.
-2. `CSStudioView-1.6.7.zip`을 별도 폴더에 풀고, 그 안의 SB 폴더를 통째로 `SB.exe`가 있는 곳에 복사합니다. 기존 SB 폴더와 합쳐 주세요. SB 안에 SB가 하나 더 생기면 한 단계 깊게 넣으신 겁니다.
+2. `CSStudioView-1.6.8.zip`을 별도 폴더에 풀고, 그 안의 SB 폴더를 통째로 `SB.exe`가 있는 곳에 복사합니다. 기존 SB 폴더와 합쳐 주세요. SB 안에 SB가 하나 더 생기면 한 단계 깊게 넣으신 겁니다.
 3. 아래 경로에 `Scripts\main.lua`와 `enabled.txt`가 있으면 수동 설치가 끝납니다. `enabled.txt`는 비어 있는 파일이 맞습니다.
    `StellarBlade\SB\Binaries\Win64\ue4ss\Mods\CSStudioView\`
 
 ## 작동 확인 및 삭제
 
-게임을 실행하고 필드에서 장비창을 열어 이브의 외형을 비교해 보세요. 로드 여부는 `SB\Binaries\Win64\ue4ss\UE4SS.log`에서 `[CSView] 1.6.7 ready`를 검색하시면 확인할 수 있습니다.
+게임을 실행하고 필드에서 장비창을 열어 이브의 외형을 비교해 보세요. 로드 여부는 `SB\Binaries\Win64\ue4ss\UE4SS.log`에서 `[CSView] 1.6.8 ready`를 검색하시면 확인할 수 있습니다.
 
 삭제할 때는 게임을 종료한 후 Vortex에서 해당 모드를 비활성화하고 모드 배치를 눌러 주세요. 수동으로 설치하셨다면 위 경로의 CSStudioView 폴더만 게임 폴더 밖으로 옮기시면 됩니다.
 

@@ -1,4 +1,4 @@
--- CSStudioView 1.6.7 | Stellar Blade 1.5.0, UE4SS Lua
+-- CSStudioView 1.6.8 | Stellar Blade 1.5.0, UE4SS Lua
 -- Equipment, shop, workshop and hair salon. No input bindings or file I/O.
 local function log(s) print("[CSView] "..s.."\n") end
 local function valid(x) return x and x:IsValid() end
@@ -211,6 +211,17 @@ local function accessory(field,preview)
         end
     end
 end
+local function syncAccessories(player,studio,from,to)
+    if not live(player) or not live(studio) then return end
+    accessory(from.ears,to.ears)
+    if not live(player) or not live(studio) or not live(to.eyes) then return end
+    -- Same face accessory lookup as DekCNS. Eye colours are on the face.
+    local glasses=player:GetSBSkeletalMeshComponent(10)
+    checkpoint()
+    if not valid(glasses) or (live(glasses) and same(glasses:GetOwner(),player)) then
+        accessory(glasses,to.eyes)
+    end
+end
 local function attached(w)
     if w:IsInViewport() then return true end
     local parent=w:GetParent()
@@ -262,14 +273,7 @@ local function sync(studio,player,equip,browsing)
     if live(from.tail) then
         accessory(visible(from.short) and from.short or from.tail,to.tail)
     end
-    if preview then return end
-    accessory(from.ears,to.ears)
-    -- Same face accessory lookup as DekCNS. Eye colours are on the face.
-    if not live(player) or not live(studio) then return end
-    local glasses=player:GetSBSkeletalMeshComponent(10)
-    if not valid(glasses) or (live(glasses) and same(glasses:GetOwner(),player)) then
-        accessory(glasses,to.eyes)
-    end
+    if not preview then syncAccessories(player,studio,from,to) end
 end
 local root="/Game/Art/UI/Widget/GameMenu/"
 local function bp(p)
@@ -402,14 +406,18 @@ local function shopApply(viewState)
     local body=studio.MeshBody
     if not owns(studio,body,"Mesh_Body") or not visible(body) or same(player.Mesh,body)
         or visible(studio.Lily_Mesh_Body) or visible(studio.Adam_Mesh_Body) then return "Eve hidden" end
-    local faceOnly=shopKind=="WB_HairSalon_Master_C"
+    local inSalon=shopKind=="WB_HairSalon_Master_C"
     local face,hair,tail=studio.Mesh_Face_Jali,studio.Mesh_Frindge,studio.Mesh_Ponytail
-    if not live(face) or (not faceOnly and not live(hair)) then
+    if not live(face) or (not inSalon and not live(hair)) then
         local parts=collect(studio,menuNames)
         face,hair,tail=parts.face,parts.hair,parts.tail
     end
-    if not owns(studio,face,"Mesh_Face_Jali") or (not faceOnly and not owns(studio,hair,"Mesh_Frindge"))
+    if not owns(studio,face,"Mesh_Face_Jali") or (not inSalon and not owns(studio,hair,"Mesh_Frindge"))
         or not live(face.SkeletalMesh) then return "preview head unavailable" end
+    if inSalon and field.checkGear then
+        field.routes=nil
+        field.checkGear=nil
+    end
     local src=sourceParts(player)
     checkpoint()
     if not owns(player,src.face,"Mesh_Face") or not live(src.face.SkeletalMesh) then
@@ -417,10 +425,25 @@ local function shopApply(viewState)
     end
     -- Hairstyle, dye and ponytail are live previews, including during a swap
     -- where the field hair may be temporarily absent.
-    if faceOnly then
+    if inSalon then
         mirror(src.face,face)
         if not live(face) or not live(src.face) or not same(face.SkeletalMesh,src.face.SkeletalMesh) then return "face not ready" end
-        once("hair salon: face synced, hairstyle and dye untouched")
+        if not live(player) or not live(studio) then return "waiting for studio and Eve" end
+        local suit=player.Mesh
+        if not live(suit) or not same(suit:GetOwner(),player) or not live(suit.SkeletalMesh)
+            or not same(body,studio.MeshBody) or not visible(body) or same(suit,body) then
+            return "salon outfit unavailable"
+        end
+        mirror(suit,body)
+        if not live(body) or not live(suit) or not same(body.SkeletalMesh,suit.SkeletalMesh) then
+            return "salon outfit not ready"
+        end
+        -- A suit change can rebuild the preview slots. Resolve them only afterwards.
+        if not live(studio) or not same(body,studio.MeshBody) or not owns(studio,body,"Mesh_Body")
+            or not live(player) or not same(suit,player.Mesh) then return "salon model changed" end
+        local slots=collect(studio,menuNames,nil,checkpoint)
+        syncAccessories(player,studio,src,slots)
+        once("hair salon: face and outfit synced, accessories checked, hairstyle and dye untouched")
         return
     end
     if not owns(player,src.hair,"SBHair") or not live(src.hair.SkeletalMesh) then return "field hair unavailable" end
@@ -941,4 +964,4 @@ local function newlyCreated(w)
     end
 end
 NotifyOnNewObject("/Script/SB.SBUserWidget",function(w) pcall(newlyCreated,w) end)
-log("1.6.7 ready (lazy map cache and guarded CNS refresh)")
+log("1.6.8 ready (salon outfit and accessories)")
